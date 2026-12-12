@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import { Barlow, Chakra_Petch, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { LogoMark } from '@/components/brand';
@@ -25,7 +26,9 @@ export const metadata: Metadata = {
   description: 'Compete Beyond Ranked. Tournaments and leagues for League of Legends and TFT.',
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Render every page per request, so each gets its own CSP nonce (see proxy.ts).
+  await connection();
   return (
     <html lang="en" className={`${barlow.variable} ${chakra.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col antialiased">

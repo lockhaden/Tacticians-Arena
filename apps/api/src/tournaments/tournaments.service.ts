@@ -16,6 +16,7 @@ import {
   type TournamentSummary,
   type UpdateTournamentRequest,
   tournamentConfigSchema,
+  normalizeRiotId,
 } from '@tacticians-arena/contracts';
 import { Prisma, type PrismaClient, type User } from '@tacticians-arena/db';
 import {
@@ -82,7 +83,7 @@ function riotConfirmed(r: FullTournament['registrations'][number]): boolean {
   return (
     r.riotVerified ||
     (account?.verifiedAt != null &&
-      account.riotIdNormalized === `${r.riotGameName}#${r.riotTagLine}`.toLowerCase())
+      account.riotIdNormalized === normalizeRiotId(r.riotGameName, r.riotTagLine))
   );
 }
 
