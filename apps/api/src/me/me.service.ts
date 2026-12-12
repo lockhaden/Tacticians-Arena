@@ -6,6 +6,7 @@ import type {
   RiotPlatform,
   UpdateProfileRequest,
 } from '@tacticians-arena/contracts';
+import { normalizeRiotId } from '@tacticians-arena/contracts';
 import type { PrismaClient, User } from '@tacticians-arena/db';
 import { apiError, isUniqueViolation } from '../common/errors';
 import { PRISMA } from '../prisma/prisma.module';
@@ -82,7 +83,7 @@ export class MeService {
    * since it was started for the old Riot ID or server.
    */
   async setRiotAccount(userId: string, input: RiotAccountRequest): Promise<MeResponse> {
-    const riotIdNormalized = `${input.gameName}#${input.tagLine}`.toLowerCase();
+    const riotIdNormalized = normalizeRiotId(input.gameName, input.tagLine);
     const current = await this.prisma.riotAccount.findUnique({ where: { userId } });
     const sameId = current?.riotIdNormalized === riotIdNormalized;
     const data = {

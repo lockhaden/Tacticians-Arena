@@ -14,3 +14,13 @@ Tacticians Arena is a greenfield competition platform for League of Legends and 
 - Database: Prisma, UUIDv7 primary keys, snake_case tables via `@@map`, forward-only migrations.
 - API: REST under `/v1`, request and response shapes in `packages/contracts`.
 - Small pull requests, each with tests. Run `pnpm build`, `pnpm typecheck` and `pnpm test` before pushing.
+
+## Skills and agents
+
+Project skills live in `.claude/skills` (sources in its README). Use them as follows:
+
+- Frontend UI work in `apps/web` or `packages/ui`: follow `uncodixfy`, and search `modern-web-guidance` before writing HTML, CSS or client-side JS. Use `hallmark` only for new pages or when asked.
+- Changes to `packages/db` (Prisma schema, queries, migrations): follow `prisma-patterns` and `database-migrations`. Never run `prisma migrate reset` or `db push`.
+- Before a release or the beta launch: run `production-audit`. After a deploy: run `web-perimeter-owasp-2025-audit` against our own domain only.
+- Changes to error handling, the worker or Riot integrations: review with the `silent-failure-hunter` agent.
+- Before pushing: `/code-review` on the diff, and `/security-review` when auth, sessions, input handling or secrets change.

@@ -3,6 +3,7 @@ import { HttpStatus, Inject, Injectable } from '@nestjs/common';
 import {
   RIOT_ICON_CHECK_MINUTES,
   VERIFICATION_ICON_IDS,
+  normalizeRiotId,
   type RiotPlatform,
 } from '@tacticians-arena/contracts';
 import type { PrismaClient, RiotVerificationMethod, User } from '@tacticians-arena/db';
@@ -162,7 +163,7 @@ export class RiotVerificationService {
           verificationMethod: method,
           puuid,
           // Keep the lookup key in line with Riot's spelling.
-          riotIdNormalized: `${account.gameName}#${account.tagLine}`.toLowerCase(),
+          riotIdNormalized: normalizeRiotId(account.gameName, account.tagLine),
           checkIconId: null,
           checkPuuid: null,
           checkExpiresAt: null,

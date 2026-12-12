@@ -132,13 +132,26 @@ export const updateProfileRequestSchema = z
   .partial();
 export type UpdateProfileRequest = z.infer<typeof updateProfileRequestSchema>;
 
+/**
+ * The key two Riot IDs are compared by. Unicode NFC first, so the same name
+ * typed with a precomposed letter (é) or a letter plus accent (e + ´) matches,
+ * then lowercase, as Riot IDs are case-insensitive.
+ */
+export function normalizeRiotId(gameName: string, tagLine: string): string {
+  return `${gameName}#${tagLine}`.normalize('NFC').toLowerCase();
+}
+
 /** Riot IDs: game name 3 to 16 characters, tag line 3 to 5 letters or digits. */
 export const riotAccountRequestSchema = z.object({
-  gameName: z.string().trim().min(3).max(16),
+  gameName: z
+    .string()
+    .trim()
+    .transform((name) => name.normalize('NFC'))
+    .pipe(z.string().min(3).max(16)),
   tagLine: z
     .string()
     .trim()
-    .transform((tag) => tag.replace(/^#/, ''))
+    .transform((tag) => tag.replace(/^#/, '').normalize('NFC'))
     .pipe(z.string().regex(/^[\p{L}\p{N}]{3,5}$/u, 'Tag lines are 3 to 5 letters or digits.')),
   platform: riotPlatformSchema,
 });
